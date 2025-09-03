@@ -44,7 +44,7 @@ export const SocketProvider: React.FC<SocketProviderProps> = ({ children }) => {
       transports: ['websocket'],
       autoConnect: false,
     });
-
+    // console.log('newSocket');
     // Socket event listeners
     newSocket.on('connect', () => {
       setIsConnected(true);
@@ -56,18 +56,20 @@ export const SocketProvider: React.FC<SocketProviderProps> = ({ children }) => {
       console.log('Disconnected from server');
     });
 
-    newSocket.on('user_connected_response', (data: any) => {
-      if (data.success) {
-        setCurrentUser(data.user);
-        console.log('User connected successfully:', data.user);
+    newSocket.on('user_connected_response', (user: User) => {
+   
+      if (user.status === "connected") {
+        setCurrentUser(user);
+        console.log('User connected successfully:', user);
       }
     });
 
-    newSocket.on('room_created', (data: any) => {
-      if (data.success) {
-        setCurrentRoom(data.room);
-        console.log('Room created successfully:', data.room);
-      }
+    newSocket.on('room_created', (data: Room) => {
+      console.log('Room created response:', data);
+   
+        setCurrentRoom(data);
+        console.log('Room created successfully:', data);
+      
     });
 
     newSocket.on('room_joined', (data: any) => {
@@ -99,8 +101,12 @@ export const SocketProvider: React.FC<SocketProviderProps> = ({ children }) => {
   }, []);
 
   const connect = (userData: Omit<User, 'status'>) => {
+
+    
     if (socket) {
       socket.connect();
+
+      console.log('Connecting user:', userData);
       socket.emit('user_connected', userData);
     }
   };
@@ -120,7 +126,11 @@ export const SocketProvider: React.FC<SocketProviderProps> = ({ children }) => {
         game,
         name,
         userID: currentUser.userID,
+      },(response : any) => {
+
       });
+      //Si sale bien, se actualiza el estado de la sala
+
     }
   };
 

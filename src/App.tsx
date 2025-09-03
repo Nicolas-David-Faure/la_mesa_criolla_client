@@ -5,12 +5,17 @@ import HomePage from './pages/HomePage.tsx';
 import GamePage from './pages/GamePage.tsx';
 import LobbyPage from './pages/LobbyPage.tsx';
 import './App.css';
+import { useConnectUser } from './hooks/useConnectUser.ts';
 
 function App() {
+
+  
   return (
     <SocketProvider>
       <Router>
         <div className="min-h-screen bg-gradient-to-br from-criollo-50 to-mate-100">
+
+          <ConnectedUser />
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/lobby" element={<LobbyPage />} />
@@ -21,5 +26,11 @@ function App() {
     </SocketProvider>
   );
 }
+
+const ConnectedUser = () => {
+  useConnectUser();
+  return (<></>)
+}
+
 
 export default App;

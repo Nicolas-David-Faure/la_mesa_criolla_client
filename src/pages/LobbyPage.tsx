@@ -7,11 +7,17 @@ import { Plus, Users, Gamepad2, Clock, ArrowLeft } from 'lucide-react';
 const LobbyPage: React.FC = () => {
   const navigate = useNavigate();
   const { currentUser, createRoom, joinRoom, isConnected } = useSocket();
+
+
   const [showCreateRoom, setShowCreateRoom] = useState(false);
   const [roomName, setRoomName] = useState('');
   const [selectedGame, setSelectedGame] = useState<Games>(Games.UNO);
   const [roomCode, setRoomCode] = useState('');
   const [availableRooms, setAvailableRooms] = useState<Room[]>([]);
+
+
+  console.log('USUARIO LOBBY',currentUser);
+
 
   // Mock data for available rooms (in real app, this would come from the server)
   useEffect(() => {

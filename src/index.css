@@ -1,31 +1,98 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-
 @import "tailwindcss";
 
-@layer base {
-  html {
-    font-family: 'Inter', system-ui, sans-serif;
-  }
-  
-  body {
-    @apply bg-gradient-to-br from-orange-50 to-gray-100 min-h-screen;
-  }
+
+
+
+html {
+  font-family: 'Inter', system-ui, sans-serif;
 }
 
-@layer components {
-  .btn-primary {
-    @apply bg-criollo-600 hover:bg-criollo-700 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-200 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-criollo-500 focus:ring-offset-2;
-  }
-  
-  .btn-secondary {
-    @apply bg-mate-600 hover:bg-mate-700 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-200 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-mate-500 focus:ring-offset-2;
-  }
-  
-  .card {
-    @apply bg-white rounded-xl shadow-lg border border-gray-100 p-6 hover:shadow-xl transition-all duration-300;
-  }
-  
-  .input-field {
-    @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-criollo-500 focus:border-transparent transition-all duration-200;
-  }
+body {
+  background: linear-gradient(135deg, #fdedd6 0%, #f3f4f6 100%);
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+.btn-primary {
+  background-color: #e35a0f;
+  color: #fff;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  transition: 
+    background-color 0.2s,
+    transform 0.2s,
+    box-shadow 0.2s;
+  outline: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.btn-primary:hover {
+  background-color: #bc420f;
+  transform: scale(1.05);
+}
+
+.btn-primary:focus {
+  box-shadow: 0 0 0 2px #fbd7ac, 0 0 0 4px #f2751a;
+}
+
+.btn-secondary {
+  background-color: #4a5a4a;
+  color: #fff;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  transition: 
+    background-color 0.2s,
+    transform 0.2s,
+    box-shadow 0.2s;
+  outline: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.btn-secondary:hover {
+  background-color: #3d493d;
+  transform: scale(1.05);
+}
+
+.btn-secondary:focus {
+  box-shadow: 0 0 0 2px #c7d0c7, 0 0 0 4px #7a8c7a;
+}
+
+.card {
+  background: #fff;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 24px 0 rgba(0,0,0,0.08), 0 1.5px 4px 0 rgba(0,0,0,0.03);
+  border: 1px solid #f3f4f6;
+  padding: 1.5rem;
+  transition: box-shadow 0.3s;
+}
+
+.card:hover {
+  box-shadow: 0 8px 32px 0 rgba(0,0,0,0.12), 0 3px 8px 0 rgba(0,0,0,0.06);
+}
+
+.input-field {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  transition: 
+    box-shadow 0.2s,
+    border-color 0.2s;
+  font-family: inherit;
+  font-size: 1rem;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.input-field:focus {
+  border-color: #f2751a;
+  box-shadow: 0 0 0 2px #fbd7ac;
 }
